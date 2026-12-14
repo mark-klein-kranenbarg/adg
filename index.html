@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amersfoorts Dam Genootschap (ADG)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 2.5rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    nav {
+      background-color: #152a45;
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 850px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: 8px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.4rem;
+    }
+
+    .news-item {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .news-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .news-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .news-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+
+    ul.info-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    ul.info-list li {
+      background: #f1f5f9;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Amersfoorts Dam Genootschap (ADG)</h1>
+    <p>De damvereniging van Amersfoort en omstreken</p>
+  </header>
+
+  <nav>
+    <a href="#over">Over ADG</a>
+    <a href="#nieuws">Laatste Nieuws</a>
+    <a href="#toernooien">Toernooien & Info</a>
+  </nav>
+
+  <main>
+    <section id="over">
+      <h2>Over de vereniging</h2>
+      <p>
+        Welkom bij het <strong>Amersfoorts Dam Genootschap (ADG)</strong>. Onze club is actief in zowel de provinciale UPDB-competitie als de landelijke competitie, en organiseert daarnaast het jaarlijkse toernooi <em>Amersfoort Open</em>.
+      </p>
+    </section>
+
+    <section id="nieuws">
+      <h2>Laatste Nieuws</h2>
+
+      <article class="news-item">
+        <div class="news-meta">23-09-2021 | Cees Strooper</div>
+        <h3>ADG verslaat taai DAWO Woudenberg</h3>
+        <p>
+          Het viertal van ADG in de provinciale hoofdklasse heeft een zwaarbevochten 6 - 2 overwinning behaald tegen DAWO uit Woudenberg, mede dankzij een sterke partij van Bryan Brank tegen Jaap Veld.
+        </p>
+      </article>
+
+      <article class="news-item">
+        <div class="news-meta">01-03-2020 | Wim Martin</div>
+        <h3>Afsluiting landelijke Hoofdklasse A</h3>
+        <p>
+          In de slotronde van de landelijke competitie speelde ADG thuis tegen Dios uit Eibergen en verloor nipt met het kleinst mogelijke verschil.
+        </p>
+      </article>
+
+      <article class="news-item">
+        <div class="news-meta">28-02-2020 | Harry de Waard</div>
+        <h3>Persoonlijk kampioenschap UPDB</h3>
+        <p>
+          Na vier ronden in het persoonlijk kampioenschap van de UPDB gaan ADG-spelers Harry de Waard en Ben Provoost samen aan de leiding.
+        </p>
+      </article>
+    </section>
+
+    <section id="toernooien">
+      <h2>Clubinformatie & Activiteiten</h2>
+      <ul class="info-list">
+        <li>Nationale & Provinciale Competitie</li>
+        <li>Amersfoort Open Toernooi</li>
+        <li>UPDB Bekerviertallen</li>
+        <li>Bestuur & Contributie</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; Amersfoorts Dam Genootschap (ADG) &bull; Webmaster: B. Brank</p>
+  </footer>
+
+</body>
+</html>

@@ -5,17 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ADG Amersfoort</title>
   <style>
-    :root { --bg: #f8f9fa; --text: #222; --accent: #1b4332; --card: #ffffff; }
+    :root {
+      --bg: #d9dbdf;
+      --text: #7b7d75;
+      --accent: #7b7d75;
+      --accent-light: #aeaca8;
+      --action: #dd700a;
+      --cream: #fcf8d7;
+      --card: #fcf8d7;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--accent); color: #fff; padding: 2rem 1rem; text-align: center; }
-    nav { background: #143326; display: flex; justify-content: center; gap: 1.5rem; padding: 0.75rem; flex-wrap: wrap; }
-    nav a { color: #fff; text-decoration: none; font-weight: 500; }
+    header { background: var(--accent); color: var(--cream); padding: 2rem 1rem; text-align: center; }
+    nav { background: var(--accent); display: flex; justify-content: center; gap: 1.5rem; padding: 0.75rem; flex-wrap: wrap; }
+    nav a { color: var(--cream); text-decoration: none; font-weight: 500; }
     main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
     section { background: var(--card); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-    h2 { color: var(--accent); margin-bottom: 0.75rem; }
+    h2 { color: var(--action); margin-bottom: 0.75rem; }
     ul { margin-left: 1.25rem; }
-    footer { text-align: center; padding: 1.5rem; font-size: 0.9rem; color: #555; }
+    footer { text-align: center; padding: 1.5rem; font-size: 0.9rem; color: var(--accent); }
   </style>
 </head>
 <body>

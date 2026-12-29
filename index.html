@@ -16,6 +16,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     header { background: var(--accent); color: var(--cream); padding: 2rem 1rem; text-align: center; }
+    .header-content { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+    .logo { width: 96px; height: 96px; object-fit: contain; }
+    .header-text { text-align: left; }
     nav { background: var(--accent); display: flex; justify-content: center; gap: 1.5rem; padding: 0.75rem; flex-wrap: wrap; }
     nav a { color: var(--cream); text-decoration: none; font-weight: 500; }
     main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
@@ -23,12 +26,21 @@
     h2 { color: var(--action); margin-bottom: 0.75rem; }
     ul { margin-left: 1.25rem; }
     footer { text-align: center; padding: 1.5rem; font-size: 0.9rem; color: var(--accent); }
+    @media (max-width: 600px) {
+      .header-content { flex-direction: column; }
+      .header-text { text-align: center; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>ADG Amersfoort</h1>
-    <p>Amersfoorts Dam Genootschap</p>
+    <div class="header-content">
+      <img class="logo" src="/logo.jpg" alt="ADG Amersfoort logo" />
+      <div class="header-text">
+        <h1>ADG Amersfoort</h1>
+        <p>Amersfoorts Dam Genootschap</p>
+      </div>
+    </div>
   </header>
   <nav>
     <a href="#info">Informatie</a>

@@ -1,67 +1,802 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADG Amersfoort</title>
-  <style>
-    :root {
-      --bg: #ede8d0;
-      --text: #664930;
-      --accent: #00c04b;
-      --action: #997e67;
-      --cream: #ccbeb1;
-      --card: #ffffff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--accent); color: var(--card); padding: 2rem 1rem; text-align: center; }
-    .header-content { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
-    .header-text { text-align: left; }
-    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
-    section { background: var(--card); padding: 1.5rem; border-radius: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-    h2 { color: var(--accent); margin-bottom: 0.75rem; }
-    ul { margin-left: 1.25rem; }
-    footer { text-align: center; padding: 1.5rem; font-size: 0.9rem; color: var(--text); }
-    .footer-logo { width: 195px; height: 111px; object-fit: contain; display: block; margin: 0 auto 0.5rem; }
-    @media (max-width: 600px) {
-      .header-content { flex-direction: column; }
-      .header-text { text-align: center; }
-    }
-  </style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Amersfoorts Dam Genootschap (ADG)</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>
+ tailwind.config = {
+ theme: {
+ extend: {
+ colors: {
+ adg: {
+ red: '#C8102E',
+ 'red-dark': '#9B0C23',
+ 'red-light': '#FEF2F2',
+ olive: '#5A5E28',
+ 'olive-dark': '#3F421B',
+ 'olive-light': '#F4F5EB',
+ gold: '#E5B80B',
+ 'gold-dark': '#B89200',
+ ink: '#1E1B18'
+ }
+ }
+ }
+ }
+ }
+ </script>
+ <style>
+ /* Subtiel 10x10 dambordpatroon in de kleuren van het wapen van Amersfoort */
+ .checker-bg {
+ background-color: #1E1B18;
+ background-image:
+ linear-gradient(45deg, rgba(200, 16, 46, 0.18) 25%, transparent 25%),
+ linear-gradient(-45deg, rgba(200, 16, 46, 0.18) 25%, transparent 25%),
+ linear-gradient(45deg, transparent 75%, rgba(90, 94, 40, 0.22) 75%),
+ linear-gradient(-45deg, transparent 75%, rgba(90, 94, 40, 0.22) 75%);
+ background-size: 44px 44px;
+ background-position: 0 0, 0 22px, 22px -22px, -22px 0px;
+ }
+ .heraldic-stripe {
+ background: linear-gradient(90deg, #C8102E 0%, #C8102E 45%, #E5B80B 45%, #E5B80B 55%, #5A5E28 55%, #5A5E28 100%);
+ }
+ .nav-btn.active {
+ color: #E5B80B;
+ border-bottom: 3px solid #C8102E;
+ background-color: rgba(200, 16, 46, 0.12);
+ }
+ .section-heading {
+ position: relative;
+ padding-bottom: 0.5rem;
+ }
+ .section-heading::after {
+ content: "";
+ position: absolute;
+ left: 0;
+ bottom: 0;
+ width: 100%;
+ height: 3px;
+ background: linear-gradient(90deg, #C8102E 0%, #C8102E 60px, #E5B80B 60px, #E5B80B 84px, #5A5E28 84px, #5A5E28 100%);
+ border-radius: 2px;
+ }
+ /* Achtergrond langs de zijkanten van de pagina: warm perkament met subtiel 10x10 dambord & heraldische randen */
+ .page-side-bg {
+ background-color: #EFECE6;
+ background-image:
+ linear-gradient(45deg, rgba(90, 94, 40, 0.045) 25%, transparent 25%),
+ linear-gradient(-45deg, rgba(90, 94, 40, 0.045) 25%, transparent 25%),
+ linear-gradient(45deg, transparent 75%, rgba(200, 16, 46, 0.035) 75%),
+ linear-gradient(-45deg, transparent 75%, rgba(200, 16, 46, 0.035) 75%);
+ background-size: 56px 56px;
+ background-position: 0 0, 0 28px, 28px -28px, -28px 0px;
+ }
+ .sidebar-dark-card {
+ background: linear-gradient(160deg, #25211D 0%, #1E1B18 100%);
+ }
+ .sidebar-olive-card {
+ background: linear-gradient(160deg, #4B4F21 0%, #363916 100%);
+ }
+ .sidebar-red-card {
+ background: linear-gradient(160deg, #B50E29 0%, #8A091E 100%);
+ }
+ </style>
 </head>
-<body>
-  <header>
-    <div class="header-content">
-      <div class="header-text">
-        <h1>ADG Amersfoort</h1>
-        <p>Het Amersfoorts Dam Genootschap</p>
-      </div>
-    </div>
-  </header>
-  <main>
-    <section>
-      <h2>Informatie</h2>
-      <p>
-        <ul>
-          <li><strong>Clubavond:</strong> dinsdagavond vanaf 19:30u</li>
-          <li><strong>Speellocatie: </strong>Wijkcentrum <a href="https://www.google.com/maps/search/?api=1&amp;query=Wijkcentrum+Het+Klokhuis%2C+Weberstraat+2%2C+3816+VC+Amersfoort" target="_blank" rel="noopener noreferrer">Het Klokhuis</a>, Weberstraat 2. 3816 VC Amersfoort, tel. 033-7430171</li>
-        </ul>
-      </p>
-    </section>
-    <section>
-      <h2>Nieuws</h2>
-      <p>
-        <ul>
-          <li><strong>Damnieuws</strong> uit de provincie Utrecht bij de <a href="https://updb-dammen.nl/" target="_blank" rel="noopener noreferrer">UPDB</a></li>
-          <li><strong>Uitslagen</strong> en meer bij <a href="https://toernooibase.kndb.nl/" target="_blank" rel="noopener noreferrer">Toernooibase</a></li>
-        </ul>
-      </p>
-    </section>
-  </main>
-  <footer>
-    <img class="footer-logo" src="logo.jpg" alt="ADG Amersfoort logo" />
-    <p>&copy; ADG Amersfoort</p>
-  </footer>
+<body class="page-side-bg text-adg-ink flex flex-col min-h-screen font-sans">
+
+ <!-- Heraldic Top Accent Bar -->
+ <div class="h-1.5 w-full heraldic-stripe"></div>
+
+ <header class="checker-bg text-white shadow-lg border-b-4 border-adg-gold">
+ <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-5">
+ <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+ <!-- Nieuw rood-wit ADG logo op een wit schild-kader -->
+ <div class="bg-white rounded-xl p-2 shadow-md border-2 border-adg-gold shrink-0">
+ <img
+ src="Afbeeldingen & Logo's/logoADG.jpeg"
+ alt="Logo Amersfoorts Dam Genootschap A.D.G."
+ class="h-20 w-20 md:h-24 md:w-24 object-contain"
+ />
+ </div>
+ <div>
+ <p class="text-adg-gold text-xs uppercase tracking-widest font-semibold">Amersfoorts Dam Genootschap</p>
+ <h1 class="text-3xl md:text-4xl font-bold tracking-tight mt-0.5">Amersfoorts Dam Genootschap</h1>
+ <p class="text-stone-300 text-sm mt-1">Officiële clubwebsite van ADG Amersfoort</p>
+ </div>
+ </div>
+
+ <div class="flex items-center gap-3 bg-adg-olive-dark/90 border border-adg-gold/60 rounded-lg px-4 py-2.5 text-sm shadow">
+ <span class="w-3 h-3 rounded-full bg-adg-red ring-2 ring-adg-gold inline-block"></span>
+ <span>Speelavond: <strong>Dinsdagavond</strong></span>
+ </div>
+ </div>
+
+ <nav class="bg-adg-ink/95 border-t border-adg-olive/60">
+ <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+ <div class="hidden md:flex space-x-1" id="desktop-nav">
+ <button onclick="showTab('home')" class="nav-btn active px-4 py-3 text-sm font-medium hover:text-adg-gold transition">Home</button>
+ <button onclick="showTab('informatie')" class="nav-btn px-4 py-3 text-sm font-medium hover:text-adg-gold transition">Informatie</button>
+ <button onclick="showTab('damlinks')" class="nav-btn px-4 py-3 text-sm font-medium hover:text-adg-gold transition">Damlinks</button>
+ <button onclick="showTab('kalender')" class="nav-btn px-4 py-3 text-sm font-medium hover:text-adg-gold transition">Kalender</button>
+ <button onclick="showTab('archief')" class="nav-btn px-4 py-3 text-sm font-medium hover:text-adg-gold transition">Nieuws archief</button>
+ <button onclick="showTab('techniek')" class="nav-btn px-4 py-3 text-sm font-medium hover:text-adg-gold transition">Techniek</button>
+ <button onclick="showTab('open')" class="nav-btn px-4 py-3 text-sm font-medium hover:text-adg-gold transition">Amersfoort Open</button>
+ </div>
+ <button onclick="toggleMobileMenu()" class="md:hidden py-3 text-adg-gold font-semibold text-sm flex items-center gap-2">
+ &#9776; Menu
+ </button>
+ </div>
+ <div id="mobile-menu" class="hidden md:hidden bg-adg-ink border-t border-adg-olive/60 px-4 py-2 space-y-1">
+ <button onclick="showTab('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white hover:text-adg-gold">Home</button>
+ <button onclick="showTab('informatie'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white hover:text-adg-gold">Informatie</button>
+ <button onclick="showTab('damlinks'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white hover:text-adg-gold">Damlinks</button>
+ <button onclick="showTab('kalender'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white hover:text-adg-gold">Kalender</button>
+ <button onclick="showTab('archief'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white hover:text-adg-gold">Nieuws archief</button>
+ <button onclick="showTab('techniek'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white hover:text-adg-gold">Techniek</button>
+ <button onclick="showTab('open'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white hover:text-adg-gold">Amersfoort Open</button>
+ </div>
+ </nav>
+ </header>
+
+ <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+
+ <section id="tab-home" class="tab-content grid grid-cols-1 lg:grid-cols-3 gap-8">
+ <div class="lg:col-span-2 space-y-6" id="news-feed"></div>
+
+ <aside class="space-y-6">
+ <!-- Speelavond & Locatie Card (Amersfoorts Rood) -->
+ <div class="sidebar-red-card text-white rounded-xl shadow-md border-b-4 border-adg-gold overflow-hidden">
+ <div class="p-5">
+ <div class="flex items-center justify-between mb-3">
+ <h3 class="text-base font-bold uppercase tracking-wider text-adg-gold">Clubavond &amp; Locatie</h3>
+ <span class="w-3 h-3 rounded-full bg-adg-gold ring-2 ring-white/40 inline-block"></span>
+ </div>
+ <p class="text-sm font-semibold text-white">Wijkcentrum “Het Klokhuis”</p>
+ <p class="text-xs text-red-100 mt-0.5">Weberstraat 2, 3816 VC Amersfoort</p>
+ <div class="mt-3 pt-3 border-t border-white/20 flex justify-between text-xs">
+ <div>
+ <span class="block text-red-200 uppercase tracking-wide">Jeugd</span>
+ <span class="font-bold text-white">Dinsdag v.a. 18:30</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-red-200 uppercase tracking-wide">Senioren</span>
+ <span class="font-bold text-white">Dinsdag v.a. 19:30</span>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Laatste Nieuws Card (Donker Antraciet met gouden & rode accenten) -->
+ <div class="sidebar-dark-card text-white rounded-xl shadow-md border-t-4 border-t-adg-red overflow-hidden">
+ <div class="p-5">
+ <h3 class="text-lg font-bold text-adg-gold pb-2 mb-3 border-b border-white/15 flex items-center gap-2">
+ <span class="w-2 h-5 bg-adg-red rounded-sm inline-block"></span>
+ Laatste Nieuws
+ </h3>
+ <ul class="space-y-3 text-sm" id="sidebar-news"></ul>
+ </div>
+ </div>
+
+ <!-- Nationale competitie Card (Diep Olijfgroen van de leeuwen) -->
+ <div class="sidebar-olive-card text-white rounded-xl shadow-md border-t-4 border-t-adg-gold overflow-hidden">
+ <div class="p-5">
+ <h3 class="text-base font-bold text-adg-gold pb-2 mb-3 border-b border-white/15 flex items-center gap-2">
+ <span class="w-2 h-5 bg-adg-gold rounded-sm inline-block"></span>
+ Nationale competitie 2026-2027
+ </h3>
+ <ul class="space-y-2.5 text-sm text-stone-100">
+ <li class="flex justify-between items-center border-b border-white/10 pb-2 gap-2">
+ <div class="min-w-0">
+ <div class="text-[11px] font-semibold text-adg-gold/90 uppercase tracking-wide">Ronde 1 &middot; 19 sep</div>
+ <div class="font-medium truncate">ADG &ndash; De Waarddammers 2</div>
+ </div>
+ <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-white/15 text-adg-gold text-xs font-bold border border-adg-gold/30">8 &ndash; 8</span>
+ </li>
+ <li class="flex justify-between items-center border-b border-white/10 pb-2 gap-2">
+ <div class="min-w-0">
+ <div class="text-[11px] font-semibold text-adg-gold/90 uppercase tracking-wide">Ronde 2 &middot; 3 okt</div>
+ <div class="font-medium truncate">ADG &ndash; Zenderstad</div>
+ </div>
+ <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/40">10 &ndash; 6</span>
+ </li>
+ <li class="flex justify-between items-center border-b border-white/10 pb-2 gap-2">
+ <div class="min-w-0">
+ <div class="text-[11px] font-semibold text-adg-gold/90 uppercase tracking-wide">Ronde 3 &middot; 24 okt</div>
+ <div class="font-medium truncate">CTD Arnhem 2 &ndash; ADG</div>
+ </div>
+ <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/40">7 &ndash; 9</span>
+ </li>
+ <li class="flex justify-between items-center border-b border-white/10 pb-2 gap-2">
+ <div class="min-w-0">
+ <div class="text-[11px] font-semibold text-adg-gold/90 uppercase tracking-wide">Ronde 4 &middot; 21 nov</div>
+ <div class="font-medium truncate">ADG &ndash; DES Lunteren 2</div>
+ </div>
+ <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/40">9 &ndash; 7</span>
+ </li>
+ <li class="flex justify-between items-center border-b border-white/10 pb-2 gap-2">
+ <div class="min-w-0">
+ <div class="text-[11px] font-semibold text-adg-gold/90 uppercase tracking-wide">Ronde 5 &middot; 28 nov</div>
+ <div class="font-medium truncate">DC Hilversum &ndash; ADG</div>
+ </div>
+ <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 text-xs font-bold border border-rose-400/40">9 &ndash; 7</span>
+ </li>
+ <li class="flex justify-between items-center gap-2">
+ <div class="min-w-0">
+ <div class="text-[11px] font-semibold text-adg-gold/90 uppercase tracking-wide">Ronde 6 &middot; 19 dec</div>
+ <div class="font-medium truncate">ADG &ndash; VBI Huissen 3</div>
+ </div>
+ <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/40">10 &ndash; 6</span>
+ </li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- Handige Links Card -->
+ <div class="sidebar-dark-card text-white rounded-xl shadow-md border-t-4 border-t-adg-gold overflow-hidden">
+ <div class="p-5">
+ <h3 class="text-base font-bold text-adg-gold pb-2 mb-4 border-b border-white/15 flex items-center gap-2">
+ <span class="w-2 h-5 bg-adg-olive rounded-sm inline-block"></span>
+ Handige Links
+ </h3>
+ <div class="space-y-3">
+ <a href="https://www.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-3 rounded-lg bg-white border-2 border-transparent hover:border-adg-gold shadow-sm transition">
+ <img src="Afbeeldingen & Logo's/logoKNDB.gif" alt="KNDB - Koninklijke Nederlandse Dambond" class="h-10 object-contain" />
+ </a>
+ <a href="https://toernooibase.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-3 rounded-lg bg-white border-2 border-transparent hover:border-adg-gold shadow-sm transition">
+ <img src="Afbeeldingen & Logo's/logoToernooibase.png" alt="Toernooibase KNDB" class="h-10 object-contain" />
+ </a>
+ </div>
+ </div>
+ </div>
+ </aside>
+ </section>
+
+ <section id="tab-informatie" class="tab-content hidden space-y-6">
+ <div class="bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-red p-6 space-y-4">
+ <h2 class="text-2xl font-bold text-adg-ink section-heading">Over het Amersfoorts Dam Genootschap (ADG)</h2>
+ <div class="text-stone-700 text-sm md:text-base leading-relaxed space-y-3">
+ <p>ADG is ontstaan uit een fusie in 1955 tussen twee damverenigingen, waarvan de oudste was opgericht in 1925. In 2005 heeft ADG haar 50-jarig (maar in feite 80-jarig) jubileum uitgebreid gevierd. Bij ADG is plaats voor recreatief én prestatief ingestelde dammers. Het is mogelijk om op diverse niveaus de damsport te beoefenen:</p>
+ <p><strong class="text-adg-olive-dark">In teamverband:</strong> ADG speelt met een tiental in de landelijke KNDB-clubcompetitie. In de provinciale bond, de UPDB, is in de Hoofdklasse een achttal actief. Jaarlijks wordt ook gestreden om de UPDB-beker, de Jan Bom-bokaal. Doorgaans neemt ADG hier aan deel met twee teams (viertallen). Ook wordt jaarlijks een teamwedstrijd gespeeld tegen naburige verenigingen, het Eemlandtoernooi.</p>
+ <p><strong class="text-adg-olive-dark">Individueel:</strong> Bij ADG kan iedereen op de clubavond zijn of haar wedstrijden spelen. Bij de jeugdafdelingen worden verschillende groepen gemaakt, afhankelijk van speelsterkte en ervaring. Bij de volwassenen spelen alle spelers in dezelfde competitie. Per ronde worden door de computer de aanwezige spelers via het Zwitsers Systeem aan elkaar gekoppeld. Dit heeft als voordeel dat op elke clubavond vrijwel altijd alle aanwezigen een wedstrijd krijgen toegewezen.</p>
+ <p>Naast deze competitie, die het hele jaar beslaat, organiseren wij jaarlijks het Paassneldamtoernooi. De winnaar is de officiële sneldamkampioen van Amersfoort, die de Frits Louis-wisselbeker een jaar thuis mag bewaren. Ook organiseert ADG voor haar leden jaarlijks de knock-out bekercompetitie.</p>
+ <p>Meer naar buiten toe gericht organiseren we jaarlijks het ADG-invitatietoernooi. Dit is een open toernooi waarin 7 wedstrijden worden gespeeld volgens het Zwitsers Systeem. De eerste editie was in 1978. Dit toernooi wordt steeds eind oktober gespeeld en is een van de oudste open toernooien van Nederland.</p>
+ <p>Ook organiseren we jaarlijks een groot toernooi voor de hoogste klassen van alle basisscholen in Amersfoort. Elk jaar spelen zo ongeveer 150 tot 200 kinderen mee. In het jubileumjaar 2005 is voor het eerst een café-dam-drive georganiseerd. Dit hield in dat de deelnemers letterlijk van kroeg naar kroeg moesten om hun partijen te spelen.</p>
+ <p>Maar ADG probeert ook meer dan alleen een damvereniging te zijn. Ook gezelligheid vinden wij belangrijk. In het verleden zijn daarom activiteiten georganiseerd als barbecues, nieuwjaarrecepties, restaurantbezoek na wedstrijden en dergelijke. Kortom, redenen genoeg om een bezoek aan ADG niet te beperken tot een digitale kennismaking!</p>
+ <p class="text-xs font-semibold uppercase tracking-wider text-adg-red pt-2">Cees Strooper</p>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-olive p-6">
+ <h2 class="text-2xl font-bold text-adg-ink mb-4 section-heading">Bestuur ADG, Clubavond &amp; Adres</h2>
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+ <div class="bg-adg-olive-light p-4 rounded-lg border border-adg-olive/25 space-y-2">
+ <h3 class="font-bold text-adg-olive-dark text-base mb-2">Clubavond &amp; Locatie</h3>
+ <p><strong>Clubavond:</strong> Dinsdag</p>
+ <p><strong>Jeugd:</strong> v.a. 18:30 uur</p>
+ <p><strong>Senioren:</strong> v.a. 19:30 uur</p>
+ <div class="pt-2 border-t border-adg-olive/20">
+ <p class="font-semibold text-adg-ink">Wijkcentrum “Het Klokhuis”</p>
+ <p>Weberstraat 2</p>
+ <p>3816 VC Amersfoort</p>
+ <p class="pt-1"><strong>Tel:</strong> 033-7430171</p>
+ </div>
+ </div>
+
+ <div class="bg-adg-red-light/60 p-4 rounded-lg border border-adg-red/20 space-y-3">
+ <h3 class="font-bold text-adg-red-dark text-base mb-2">Bestuur</h3>
+ <div>
+ <p class="font-semibold text-adg-ink">Voorzitter</p>
+ <p>Marcel Everloo — <a href="mailto:dammen@everloo.nl" class="text-adg-red hover:underline font-medium">dammen@everloo.nl</a></p>
+ </div>
+ <div>
+ <p class="font-semibold text-adg-ink">Secretaris</p>
+ <p>Hans Mulder — <a href="mailto:haditihe@casema.nl" class="text-adg-red hover:underline font-medium">haditihe@casema.nl</a></p>
+ </div>
+ <div>
+ <p class="font-semibold text-adg-ink">Penningmeester</p>
+ <p>Marcel Everloo — <a href="mailto:dammen@everloo.nl" class="text-adg-red hover:underline font-medium">dammen@everloo.nl</a></p>
+ </div>
+ <div>
+ <p class="font-semibold text-adg-ink">Wedstrijdleider</p>
+ <p>Gerrit van den Ham — <a href="mailto:g.ham@chello.nl" class="text-adg-red hover:underline font-medium">g.ham@chello.nl</a></p>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-gold p-6">
+ <h2 class="text-2xl font-bold text-adg-ink mb-4 section-heading">Contributie</h2>
+ <p class="text-stone-600 text-sm">Hier komt het actuele overzicht van de contributietarieven voor senioren, jeugdleden en donateurs.</p>
+ </div>
+ </section>
+
+ <section id="tab-damlinks" class="tab-content hidden bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-red p-6 space-y-6">
+ <h2 class="text-2xl font-bold text-adg-ink section-heading">Damlinks</h2>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <a href="https://www.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-5 rounded-xl border border-stone-200 bg-stone-50 hover:border-adg-red hover:bg-adg-red-light hover:shadow-md transition gap-3">
+ <img src="Afbeeldingen & Logo's/logoKNDB.gif" alt="KNDB logo" class="h-12 object-contain" />
+ <span class="text-sm font-semibold text-adg-red">KNDB - Koninklijke Nederlandse Dambond</span>
+ </a>
+ <a href="https://toernooibase.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-5 rounded-xl border border-stone-200 bg-stone-50 hover:border-adg-red hover:bg-adg-red-light hover:shadow-md transition gap-3">
+ <img src="Afbeeldingen & Logo's/logoToernooibase.png" alt="Toernooibase logo" class="h-12 object-contain" />
+ <span class="text-sm font-semibold text-adg-red">Toernooibase KNDB</span>
+ </a>
+ </div>
+ <ul class="space-y-2 text-sm text-adg-olive-dark font-medium pt-2">
+ <li><a href="https://www.updb-dammen.nl" target="_blank" rel="noopener noreferrer" class="hover:text-adg-red hover:underline">&rarr; UPDB - Utrechtse Provinciale Dambond</a></li>
+ </ul>
+ </section>
+
+ <section id="tab-kalender" class="tab-content hidden bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-olive p-6">
+ <h2 class="text-2xl font-bold text-adg-ink mb-4 section-heading">Kalender</h2>
+ <p class="text-stone-600 text-sm">Hier wordt de clubkalender en het programma voor het huidige seizoen geplaatst.</p>
+ </section>
+
+ <section id="tab-archief" class="tab-content hidden space-y-6">
+ <div class="bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-olive p-6">
+ <h2 class="text-2xl font-bold text-adg-ink mb-2 section-heading">Nieuws archief (2025 en eerder)</h2>
+ <p class="text-stone-600 text-sm">Oudere wedstrijdverslagen en nieuwsberichten van vóór 2026.</p>
+ </div>
+ <div id="archive-feed" class="space-y-6"></div>
+ </section>
+
+ <section id="tab-techniek" class="tab-content hidden bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-gold p-6">
+ <h2 class="text-2xl font-bold text-adg-ink mb-4 section-heading">Techniek</h2>
+ <p class="text-stone-600 text-sm">Partijanalyses, combinaties en fragmenten uit ADG-partijen.</p>
+ </section>
+
+ <section id="tab-open" class="tab-content hidden bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-red p-6 space-y-4">
+ <h2 class="text-2xl font-bold text-adg-ink section-heading">Amersfoort Open</h2>
+ <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+ <div class="p-4 bg-adg-red-light/60 rounded-lg border border-adg-red/20">
+ <h3 class="font-bold text-adg-red-dark mb-1">Informatie</h3>
+ <p class="text-stone-600">Algemene toernooi-informatie en speeltempo.</p>
+ </div>
+ <div class="p-4 bg-adg-olive-light rounded-lg border border-adg-olive/25">
+ <h3 class="font-bold text-adg-olive-dark mb-1">Deelnemers</h3>
+ <p class="text-stone-600">Overzicht van ingeschreven spelers per klasse.</p>
+ </div>
+ <div class="p-4 bg-amber-50 rounded-lg border border-adg-gold/40">
+ <h3 class="font-bold text-adg-gold-dark mb-1">Uitslagen</h3>
+ <p class="text-stone-600">Eindstanden en uitslagen van de gespeelde ronden.</p>
+ </div>
+ </div>
+ </section>
+
+ </main>
+
+ <div id="article-modal" class="fixed inset-0 bg-adg-ink/80 hidden items-center justify-center p-4 z-50" onclick="closeModal(event)">
+ <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 relative border-t-4 border-adg-red" onclick="event.stopPropagation()">
+ <button onclick="closeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-adg-red text-2xl font-bold">&times;</button>
+ <p id="modal-meta" class="text-xs font-semibold uppercase tracking-wider text-adg-olive-dark mb-1"></p>
+ <h2 id="modal-title" class="text-2xl font-bold text-adg-ink mb-4 section-heading"></h2>
+ <div id="modal-body" class="text-stone-700 leading-relaxed space-y-4 text-sm md:text-base whitespace-pre-line"></div>
+ </div>
+ </div>
+
+ <footer class="bg-adg-ink text-stone-300 text-sm py-6 mt-12 border-t-4 border-adg-red">
+ <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+ <p class="flex items-center gap-2">
+ <span class="w-2.5 h-2.5 rounded-full bg-adg-gold inline-block"></span>
+ <span>Amersfoorts Dam Genootschap (ADG)</span>
+ </p>
+ <p class="text-stone-400">Webmaster: B. Brank</p>
+ </div>
+ </footer>
+ <div class="h-1 w-full heraldic-stripe"></div>
+
+ <script>
+ const articles = [
+ {
+ title: "ADG bijt ook in het stof tegen Hilversum 1. Provinciale titel voor Zenderstad 1",
+ date: "08-12-2026",
+ author: "Cees Strooper",
+ preview: "In de laatste ronde van de provinciale competitie is het ADG-viertal niet in staat gebleken te ruiken aan de provinciale titel. Zenderstad 1 dus UPDB-kampioen 2026.",
+ full: `In de laatste ronde van de provinciale competitie is het ADG-viertal niet in staat gebleken te ruiken aan de provinciale titel. Na de nederlaag tegen Zenderstad 1 was daarvoor een ruime overwinning op het sterke viertal van Hilversum 1 noodzakelijk. Gedurende de partij werd snel duidelijk dat dat er niet in zat. De nederlaag die Harry de Waard leed (nota bene tegen oud-clubgenoot Ton Bollebakker!) kon niet worden gladgestreken. Zenderstad 1 dus UPDB-kampioen 2026.
+
+Harry de Waard trof dus Ton Bollebakker. Bollebakker verraste kennelijk De Waard al op de eerste zet. De openingszetten van De Waard vervolgens waren niet de beste keuzes. Het leidde tot een onevenwichtige schijvenverdeling en een verzwakte linkervleugel. Bovendien kon Bollebakker met eenvoudige middelen een aanvalsstand met terreinwinst opbouwen. Ondanks dat de stand was teruggebracht naar wederzijds negen schijven was de positie van De Waard hachelijk. Het einde werd versneld toen Bollebakker een kleine maar altijd verraderlijke combinatie uitvoerde.
+
+Cees Strooper speelde een ongebruikelijke opening van Richard Cousijnsen niet handig tegen. Zoals het ging bood hij laatstgenoemde de gelegenheid om met een fors terreinvoordeel het middenspel in te gaan. Voor Cousijnsen leken er goede voorwaarden om een half-open klassiek middenspel in te gaan. Strooper slaagde er nog net in om zijn linkervleugel nog wat steviger ‘in de verf’ te zetten waardoor Cousijnsen van dat speltype af zag. Het gevolg was dat daarna het voordeel over ging op Strooper. Strooper was niet alert genoeg want op de 36e zet miste Strooper een -op twee manieren- vrijwel winnend plan. Strooper koos even later ook nog voor een volkomen verkeerd plan dat hem zelfs op verlies had kunnen komen te staan. Toen op zijn beurt Cousijnsen dit overzag liep de partij naar een gelijkwaardige remise.
+
+De kopmannen van beide teams, Ben Provoost en Peter van Heun, troffen elkaar aan het eerste bord. Uw commentator kan zich niet aan de indruk onttrekken dat beide spelers een van hun favoriete openingen speelden, derhalve Provoost met wit en Van Heun met zwart. Dat leek dan automatisch in te houden dat ook beide spelers wisten waar in die opening ‘Abraham de mosterd diende te halen’. Het gevolg was een gelijkwaardig middenspel. Het lukte Provoost niet om iets concreets te doen tegen de massieve centrumpositie van Van Heun. Hij vlocht remise-wendingen in de stand, die Van Heun op zijn beurt niet goed kon ontwijken. Zo kwam de derde remise tot stand, met als totaaluitslag een 3 – 5 nederlaag voor ADG.
+
+De volledige uitslag:
+
+ADG – Hilversum 1 (8-12-26)
+
+Ben Provoost - Peter van Heun 1-1 (4)
+Cees Strooper - Richard Cousijnsen 1-1 (2)
+Harry de Waard - Ton Bollebakker 0-2 (1)
+Gerrit de Bruijn - Maarten Kolsloot 1-1 (3)
+
+3-5`
+ },
+ {
+ title: "Wonderbaarlijke winst ADG op Zenderstad 2 in Utrechtse bondscompetitie",
+ date: "10-11-2026",
+ author: "Cees Strooper",
+ preview: "Het viertal van ADG heeft in de vierde ronde van de provinciale clubcompetitie een zware beproeving doorstaan. Met veel fortuin werd uiteindelijk een 6-2 overwinning geboekt.",
+ full: `Het viertal van ADG heeft in de vierde ronde van de provinciale clubcompetitie een zware beproeving doorstaan. Met veel fortuin werd uiteindelijk een 6-2 overwinning geboekt, waar er ook een even grote nederlaag mogelijk was geweest. Cees Strooper, Harry de Waard en Ben Provoost behaalden een overwinning, tegenover een nederlaag van Jos Silvis.
+
+Jos Silvis moest aantreden tegen Ed Kok. Silvis had dit keer geen gelukkige hand van spelen, want weldra had hij zich aan zijn rechtervleugel onnodig te veel vastgelegd. Achteraf zijn er altijd mogelijke momenten aan te wijzen waarop ‘de zaag’ moet worden aangewend om een en ander te fatsoeneren. Silvis liet dit na waardoor Kok op een presenteerblaadje zijn positievoordeel alleen maar zag groeien. Kok bracht op de 23e zet een dubbele dreiging in de stelling, waar geen verweer tegen was. Vlak daarna volgde capitulatie.
+
+Cees Strooper trof Stef Baerends, die met vaste hand het klassieke middenspel hanteerde. Door combinatieve dreigingen geplaagd moest Strooper daar veel tijd in investeren om een plan te vinden. Er was een veel beter plan voor Strooper dan de Ghestem-doorstoot die hij pleegde. Bij analyse achteraf bleek dat dit een volkomen onjuiste actie was geweest, want Barends zou bij een normaal positioneel vervolg een winnende stelling hebben verkregen. Maar in de sport gebeuren onverklaarbare dingen (men denke aan Hilbert van der Duim die een rondje te weinig schaatst, een lekke band bij Mathieu van der Poel waarna blijkt dat de rest van zijn team met een ander soortmateriaal rondrijdt zodat hulp van hen niet voorradig is, biddende voetballers op een voetbalveld etcetera). Baerends deed wellicht de enige zet die verloor, waarna Strooper opgelucht kon ademhalen…
+
+Harry de Waard kreeg in zijn opening tegen Jacco Scheper een enorm terreinvoordeel, namelijk een karrevracht aan tempi (op enig moment + 12). Maar daarmee is een partij bepaald niet ten einde, omdat de verdediger vaak al zijn basisschijven nog intact heeft, waardoor de aanvaller zelfs zou kunnen vastlopen. Scheper counterde handig waardoor er van voordeel voor De Waard niets overbleef. Maar ook hier bleek Vrouwe Fortuna op de hand van ADG. Scheper maakte de enige echte fout in de partij waarna De Waard ruimschoots op tijd was om met een dam de winst veilig te stellen.
+
+Als laatste speelden Ben Provoost en Henk Ruesink. In het middenspel ontstond een gecompliceerde situatie omdat Provoost Ruesink een doorbraak richting damlijn bood. Na rijp beraad besloot Ruesink die weg niet in te gaan omdat dit vooral Provoost ten goede zou komen. In het partijverloop kon Ruesink nadeel ook niet ontlopen, namelijk schijfverlies, met enige compensatie. Het eindspel van een dam en vier schijven voor Provoost tegen een dam en twee schijven voor Ruesink was ingewikkeld, ook omdat beiden over weinig bedenktijd beschikten. Ruesink deed met nog slechts één seconde (!) op de klok een remise brengend offer, ware het niet dat hij vlak daarna foutief voortzette. Het gevolg was dat er een winnende motiefstand overbleef voor Provoost…
+
+Als Zenderstad alle kansen had benut zou ADG met een 6-2 nederlaag huiswaarts hebben moeten gaan.
+
+Zo werd de eindstand dus een zeer geflatteerde 6-2 zege voor ADG. Met 8 uit 4 gaan de Amersfoorters fier aan kop in de provinciale Hoofdklasse:
+
+1. ADG — 4 gespeeld, 8 pt (bordpunten 16)
+2. Zenderstad — 4 gespeeld, 6 pt (bordpunten 4)
+3. Ons Genoegen Utrecht — 4 gespeeld, 5 pt (bordpunten 8)
+4. DC Hilversum 1 — 4 gespeeld, 5 pt (bordpunten 6)
+5. DC Hilversum 2 — 4 gespeeld, 2 pt (bordpunten -6)
+6. Zenderstad 2 — 4 gespeeld, 2 pt (bordpunten -10)
+7. Ons Genoegen Utrecht 2 — 4 gespeeld, 0 pt (bordpunten -18)
+
+De vlag kan echter nog niet uit voor de Amersfoorters, want er wachten nog confrontaties met Hilversum 1 en Zenderstad 1…
+
+De volledige uitslag:
+
+Zenderstad II - ADG (10-11-26)
+
+Stef Baerends - Cees Strooper 0-2 (2)
+Henk Ruesink - Ben Provoost 0-2 (4)
+Ed Kok - Jos Silvis 2-0 (1)
+Jacco Scheper - Harry de Waard 0-2 (3)
+
+2-6`
+ },
+ {
+ title: "Shvartsman triomfeert op weerstandspunten in 45e Damkampioenschap van Amersfoort",
+ date: "01-11-2026",
+ author: "Bryan Brank",
+ preview: "Het dambord in Amersfoort stond eind oktober 2026 weer volop in de schijnwerpers. Alexander Shvartsman eiste met een krappe marge van 56 tegen 54 weerstandspunten de titel op.",
+ full: `Het dambord in Amersfoort stond eind oktober 2026 weer volop in de schijnwerpers. Damvereniging ADG organiseerde met succes de 45e editie van het prestigieuze Amersfoort Open, een toernooi op de 100 velden dat werd gedragen door een indrukwekkende topgroep van internationale grootmeesters en meesters. Grote namen als Alexander Shvartsman, Hein Meijer, Ron Heusdens en Anton van Berkel voerden het veld aan, ondersteund door internationale en federatiemeesters die het toernooi kleur gaven.
+
+De beslissende slotronde
+
+Aan de top van het klassement bleef het tot het allerlaatste moment spannend. In de zevende en laatste ronde op zaterdag 31 oktober trad koploper Alexander Shvartsman aan tegen Jan van Dijk. De partij verliep via een gelijkwaardige stand en mondde zonder veel vuurwerk uit in een tactische remise (1-1). Dit gaf de achtervolgers de kans om langszij te komen.
+
+Grootmeester Anton van Berkel greep die mogelijkheid met beide handen aan. In zijn partij tegen Moussa Coulibaly miste Coulibaly aanvankelijk een grote winstkans. Daarna nam Van Berkel het initiatief over, keerde de partij om en pakte de volle twee punten. Hierdoor kwam Van Berkel in punten (11 uit 7) exact gelijk te staan met Shvartsman.
+
+Aangezien de weerstandspunten de doorslag gaven, was een barrage niet nodig. Met een krappe marge van 56 tegen 54 weerstandspunten eiste Alexander Shvartsman de titel op van het 45e Amersfoort Open, terwijl Anton van Berkel als tweede eindigde. Hein Meijer, Jan van Dijk en Ron Heusdens completeerden de top 5.
+
+Strijd in de ratingklassementen
+
+Naast het algemeen klassement van de grote groep werd er in drie specifieke ratingklassementen gestreden om de prijzen:
+
+• Klassement 1 (Rating tot 1019): Hierin was de ontknoping historisch te noemen. Jan Ongolesono en Michel Hendriksen Sr. leverden het hele toernooi een fantastische strijd en eindigden samen op een gedeelde eerste plaats met exact 7 punten uit 7 partijen en een gelijke weerstand van 43 punten. Beide dammers mochten de eerste prijs dan ook gebroederlijk delen.
+
+• Klassement 2 (Rating 1020 t/m 1132): Deze categorie werd een prooi voor Tomasz Marczuk, die met een sterke tweede helft van het toernooi de eerste prijs in de wacht sleepte.
+
+• Klassement 3 (Rating 1133 t/m 1250): Maturin Nyamsi Tomi pakte hier overtuigend de hoofdprijs na een zeer solide toernooireeks.
+
+De combinatieprijzen
+
+Een van de opvallende onderdelen van de afsluiting was de uitreiking van de speciale combinatieprijzen.
+
+De eerste prijs ging naar Lucien Farzan voor een schitterende, maar gemiste combinatie in zijn partij tegen Jan Lammers.
+
+De tweede prijs was voor Foeke Tiemensma. Hij had een mooi combinatieconcept voorbereid, maar de uitvoering bleef uit omdat zijn tegenstander Cock van Wijk weigerde 'mee te werken' en een degelijke voortzetting koos. De organisatie beloonde de diepe voorbereiding van Tiemensma alsnog met de tweede prijs.
+
+Met een volle zaal en een strakke organisatie door ADG kijkt de vereniging terug op een geslaagde 45e editie van het Amersfoort Open.`
+ },
+ {
+ title: "Solide zege ADG op Zenderstad",
+ date: "31-10-2026",
+ author: "Cees Strooper",
+ preview: "Tegen het Utrechtse Zenderstad heeft ADG een solide overwinning geboekt in de tweede ronde van de landelijke damcompetitie (10-6). Harry de Waard en Wim Martin wonnen.",
+ full: `Tegen het Utrechtse Zenderstad heeft ADG een solide overwinning geboekt in de tweede ronde van de landelijke damcompetitie (10-6). Harry de Waard en Wim Martin boekten een overwinning terwijl de overige zes spelers (in voetbaltermen) de ‘nul’ hielden, derhalve remiseerden. Tijdens de wedstrijd waren er wel degelijk spanningen op de borden, maar die leidden niet tot brokken.
+
+Ton van der Ploeg revancheerde zich voor een ongelukkige partij in de openingsronde. Tegen Stef Baerends ontstond wel een spannende middenspelpositie. Mogelijk hebben beide spelers in die fase -op verschillende momenten- kansrijkere mogelijkheden verzuimd. De partij liep remise en daar mocht vooral Baerends blij mee zijn.
+
+Gerrit de Bruijn trof met Laurens Fijn van Draat de kopman van Zenderstad. In de partij ontstond op een detail na een identieke situatie als in de beroemde tweede matchpartij tussen Andries Andreiko en Ton Sijbrands om de wereldtitel uit 1972. Andreiko maakte toen een grote fout door een combinatie naar dam te nemen, terwijl het Nederlandse kamp al wist dat die dam na afname een schijf zou kosten. Fijn van Draat nam die foute dam niet, maar het gevolg was wel dat hij in het middenspel moest aankijken tegen een tempo-achterstand. Daarna was het voor De Bruijn vrij eenvoudig om met een remise het kanon van Zenderstad te neutraliseren.
+
+Harry de Waard kreeg in het middenspel grip op de positie van tegenstander Jacco Scheper toen laatstgenoemde onnodig een korte vleugelopsluiting toeliet. Toen Scheper ook nog positioneel de ‘verkeerde’ kant op ging kon De Waard een eenvoudige overwinning boeken.
+
+Wim Martin en Bert Habets gingen na een rustige opening ineens vol in de strijd. Analyses wijzen uit dat de kansen aanvankelijk vooral bij Habets lagen. Habets verzilverde die kansen niet. Toen hij ook nog in een combinatie naar dam liep was het Martin die wél won. Zo stond het na vier partijen 6-2 voor ADG.
+
+Patrick van der Tol slaagde er tegen Hooglander Marcel Everloo in om een groot terreinoverwicht op te bouwen. Dan is het vervolgens essentieel om te komen tot aanvallende acties. Dit gebeurt doorgaans door het centrum of langs de flanken. Van der Tol deed geen van beide. Deze ‘vleesch noch visch’ methode leidde er toe dat langzaam maar zeker de stand positioneel weer werd gelijk getrokken. En dus werd het remise. Hier had Zenderstad wellicht ADG pijn kunnen doen.
+
+Edwin Feddema en Henk Ruesink ontliepen elkaar niet veel. Ogenschijnlijk had Ruesink een iets makkelijker te hanteren stelling. Een alerte, maar wel noodzakelijke 36e zet van Feddema zorgde er voor dat de remise werd veiliggesteld.
+
+Jos Silvis werd geconfronteerd met hyper agressief openingsspel van Ed Kok. Op de vraag of dat laatste volledig verantwoord was kwam geen antwoord omdat Silvis de zaak niet op de spits dreef. Zoals het ging realiseerde Kok wel aanzienlijk centrumoverwicht. Wel zeker is dat er een winnende positie is ontstaan. Maar het gaat vaker zo: als dit eenmaal wordt verzaakt komt daarna niet snel een tweede gewonnen positie. Behendig werkte Silvis toe naar een nipte remise. Zo stond het 9-5, dus de overwinning voor ADG was een feit. Als laatsten speelden Cees Strooper en Gerard Bakker. Strooper bereikte een solide aanvalspositie. Toch had de taaie Bakker nog voldoende ‘spel’ om tot een puntendeling te komen. In de opkomende tijdnood had Strooper veel keuzevrijheid bij het opbouwen van zijn stand, die inmiddels was teruggebracht tot een 8-om-8. Achteraf bleek dat hij andere keuzes had moeten maken want de partij liep remise. Dat moest hij onverwacht nauwkeurig doen, want met een offer, omdat een venijnige damzet bij een logisch vervolg hem de kop had kunnen kosten.
+
+Een mooie overwinning, 10-6.
+
+De volledige uitslag:
+
+ADG – Zenderstad (31-10-26)
+
+Marcel Everloo - Patrick van der Tol 1 - 1 (5)
+Cees Strooper - Gerard Bakker 1 - 1 (8)
+Harry de Waard - Jacco Scheper 2 - 0 (3)
+Gerrit de Bruijn - Laurens Fijn van Draat 1 - 1 (2)
+Edwin Feddema - Henk Ruesink 1 - 1 (6)
+Jos Silvis - Ed Kok 1 - 1 (7)
+Wim Martin - Bert Habets 2 - 0 (4)
+Ton van der Ploeg - Stef Baerends 1 - 1 (1)
+
+10 - 6`
+ },
+ {
+ title: "ADG boekt een knappe overwinning tegen CTD Arnhem II",
+ date: "24-10-2026",
+ author: "Cees Strooper",
+ preview: "In de landelijke damcompetitie heeft ADG een knappe 7-9 overwinning geboekt tegen CTD Arnhem II, met winstpartijen van Gerrit de Bruijn, Edwin Feddema en Marcel Everloo.",
+ full: `In de landelijke damcompetitie heeft het Amersfoorts Dam Genootschap een knappe overwinning geboekt tegen CTD Arnhem II. Bijzonder knap was de fraaie remise die Jos Silvis behaalde tegen de sterke Maarten Linssen. Bizar was het verloop van de partij tussen Gerrit de Bruijn en Arnout Mossink. Tegenover winstpartijen van Gerrit de Bruijn, Edwin Feddema en Marcel Everloo stonden twee nederlagen van Harry de Waard en Wim Martin.
+
+Jos Silvis trof de sterkste tegenstander van de Arnhemmers, Maarten Linssen. Silvis stelde zich in de opening, zoals altijd, constructief op zonder dat de positie te scherp werd. Zoals het ging verkreeg Linssen enig voordeel omdat hij zijn linkervleugel voordelig had ontwikkeld. De vraag was wat de krachtmeting aan zijn rechterzijde (dus voor Silvis zijn linkerzijde) zou opleveren. Daar bleek Silvis goed stand te houden. In een 8-om-8 kwam een afwikkeling die Linssen weliswaar de winst van twee schijven opleverde, maar waarbij Silvis in het rijke bezit van twee dammen kwam. Daarmee was de partij op slag remise. Sterk spel van Silvis!
+
+Dan de partij tussen Gerrit de Bruijn en oud-ADG-er Arnout Mossink. Na een kalme opening (d.w.z. de eerste vijf zetten) meende De Bruijn zich een voortzetting te permitteren die absoluut afkeurenswaardig is. Mossink kon een niet moeilijke 2-om-3 met schijfwinst nemen. Hij trok er ruim de tijd voor uit voordat hij daartoe besloot. Immers, wat zou die dekselse De Bruijn in petto hebben? Na zeven minuten zag hij dat er helemaal niets ‘in petto’ zat, dus die schijfwinst werd door Mossink tamelijk luidkeels gevierd. ‘Soms geef ik het cadeau, nu krijg ik het cadeau’ liet hij triomfantelijk horen. ‘Himmelhoch jauchzend’ was zijn gemoedstoestand. Met de kennis van nu weet de argeloze kijker dat dat voor Mossink het hoogtepunt van deze partij was. Daarna heeft hij geen goede zet meer gedaan. Immers, één (1!) zet later was het Mossink die er een ongelooflijke blunder tegenover stelde. Zo kwam de stand weer in evenwicht, maar niet in psychologische zin. Mossink was ‘zu Tode betrübt’ (oorspronkelijk bekend uit het toneelstuk Egmont (1788) van Johann Wolfgang von Goethe (geen dammer). Mijn persoonlijke AI-assistent geeft aan dat deze termen in de psychologie en het dagelijks leven vaak worden gebruikt. Bijvoorbeeld om een situatie te beschrijven waarin het succes en de tegenslag heel dicht bij elkaar liggen. In de damwereld is deze partij hier een treffend voorbeeld van. Maar hiermee was het leed voor Mossink nog niet geleden. In de daar op volgende 8 zetten deed Mossink alles fout waardoor het De Bruijn was die definitief een schijf voor kwam en de partij won. Bizar.
+
+Harry de Waard trof in Marco van Bronswijk een speler van ongeveer gelijk kaliber. Maar De Waard had deze middag geen goede ‘zit’. Een slordigheid in de opening zorgde er voor dat Bronswijk een voordelige aanval in handen kreeg. Voor De Waard bleek die niet goed omsingelbaar. Het gevolg was dat de kracht van de aanval toenam. De Waard miste in het late middenspel een mogelijkheid om zich veel feller te verweren. Daarna liep alles op rolletjes voor Bronswijk. Een doorbraak naar dam was beslissend.
+
+Edwin Feddema en Rein Bergsma speelden een rustige opening. Er kwam pas tekening in de strijd toen Bergsma een ernstige fout maakte. Feddema kraakte vervolgens de positie van Bergsma en won gedecideerd. Zo stond het halverwege dus 3-5 voor ADG.
+
+Ton van der Ploeg speelde een hekstellingspartij tegen Aroen Bholasingh. Van der Ploeg verbrak die hekstelling handig op een gunstig moment. Daarna heeft hij de hele partij een voordelige stand gehad. Misschien had er meer ingezeten, maar de uiteindelijke remise was een prima resultaat.
+
+De partij tussen Marcel Everloo en Mickael Binato speelde zich af in klassiek vaarwater. Everloo toonde zich aanzienlijk behendiger in de opbouw. Hoogtepunt van de partij was de Ghestem-doorstoot die Everloo pleegde. In tijdnood reageerde zijn tegenstander daar verkeerd op waarna Everloo combinatief toesloeg. Een fraai een instructief middenspel.
+
+Wim Martin liet na om de dubieuze opening van Sander Neutel aan een serieuze test te onderwerpen. Na wat vervlakking kreeg Neutel geleidelijk de overhand, geholpen door terreinwinst. In het late middenspel moest Martin een schijf offeren, maar daarmee redde hij de partij niet.
+
+Als laatste was Cees Strooper actief. Hij trof in Wilrick Wonnink een tegenstander die hij in zijn Nijmeegse tijd zelf had ‘opgeleid’. Dat toonde Wonnink in de opening niet echt, want zijn aarzelende speelwijze leidde tot groot terreinvoordeel voor Strooper. Het pleit voor Wonnink dat hij vervolgens koos voor het taaiste verweer, waarvoor hij zijn hele middenbord moest opofferen. Strooper had in die fase meerdere kansrijke opties. Een daarvan was het aansturen op een eindspel van vier tegen vier, waarbij Strooper 7 tempi meer had. Plat gezegd: waarmee hij dus in theorie veel eerder op dam zou komen. Bij analyse achteraf bleek die speelwijze toch tamelijk eenvoudig remise te lopen. Strooper koos voor een andere optie waarbij er meer schijven op het bord bleven. Hij realiseerde zich terdege dat ook hij daarbij risico liep, namelijk om vast te lopen omdat hij zo ‘hoog’ kwam te staan. Om dat te voorkomen moest hij materiaal offeren, waarna hij remise afdwong. Zo kwam het negende punt over de streep. En dus een knappe overwinning voor de Amersfoorters.
+
+De volledige uitslag
+
+CTD Arnhem II – ADG (24-10-26)
+
+Mickael Binato - Marcel Everloo 0 - 2 (6)
+Aroen Bholasingh - Ton van der Ploeg 1 - 1 (5)
+Rein Bergsma - Edwin Feddema 0 - 2 (4)
+Arnout Mossink - Gerrit de Bruijn 0 - 2 (2)
+Marco van Bronswijk- Harry de Waard 2 - 0 (3)
+Wilrick Wonnink - Cees Strooper 1 - 1 (8)
+Maarten Linssen - Jos Silvis 1 - 1 (1)
+Sander Neutel - Wim Martin 2 - 0 (7)
+
+7 - 9`
+ },
+ {
+ title: "Titelverdediging en Revanche in Amersfoort!",
+ date: "17-10-2026",
+ author: "Bryan Brank",
+ preview: "Met het Open Kampioenschap van ADG Amersfoort voor de deur kijken we nog heel even terug naar de zinderende ontknoping van vorig jaar.",
+ full: `Met het Open Kampioenschap van ADG Amersfoort voor de deur kijken we nog heel even terug naar de zinderende ontknoping van vorig jaar. In 2025 trok Thomy Lucien Mbongo (MI) na een fantastisch toernooi aan het langste eind met 11 punten uit 7 partijen. Hij bleef GMI Ron Heusdens nipt voor op weerstandspunten.
+
+Kan Mbongo dit jaar zijn titel prolongeren? De concurrentie is moordend! Met onder meer topfavoriet Alexander Shvartsman (GMI) op vinkentouw, die na zijn 5e plaats van vorig jaar gebrand zal zijn op de hoofdprijs, én een ijzersterk internationaal deelnemersveld belooft elke ronde spektakel op de damborden.
+
+Volg de komende dagen hier onze dagelijkse korte updates en sfeerimpressies rechtstreeks uit de zaal!`
+ },
+ {
+ title: "ADG verslaat taai DAWO Woudenberg",
+ date: "23-09-2021",
+ author: "Cees Strooper",
+ preview: "Het viertal van ADG dat uitkomt in de provinciale hoofdklasse heeft dinsdag 21 september een zwaarbevochten 6 - 2 overwinning behaald tegen DAWO uit Woudenberg.",
+ full: `Het viertal van ADG dat uitkomt in de provinciale hoofdklasse heeft dinsdag 21 september een zwaarbevochten 6 - 2 overwinning behaald tegen DAWO uit Woudenberg.
+
+Bryan Brank bereikte tegen routinier Jaap Veld aanvankelijk niet veel, maar in het middenspel werd Veld het slachtoffer van het eigen te statische spel. Als een python verwurgde Bryan zijn tegenstander. Alleen met een schijfoffer werd die verwurging teniet gedaan, maar daarmee was de overwinning voor de ADG-er wel een feit.
+
+Cees Strooper speelde het in de opening tegen Dick van der Velden niet erg handig. Hij speelde namelijk zodanig dat zijn tegenstander telkens één zet had. Die vond laatstgenoemde ook, wel ten koste van veel tijdgebruik. Het gevolg was dat er een middenspel ontstond waarin Strooper eigenlijk niets had bereikt. Bovendien had hij een linkervleugel met veel achtergebleven schijven. Strooper had die vleugel wel kunnen fatsoeneren, maar dan zou een makkelijk te spelen tegenspel overblijven voor zijn tegenstander. Strooper redeneerde dat hij beter kon speculeren op vage toekomstige kansjes, zich daarbij wel realiserend dat dat grote risico’s met zich mee bracht. En er kwamen kansjes, omdat het tijdgebrek bij Van der Velden nijpend werd. Na een afwikkeling in de tijdnoodfase trok Strooper het initiatief naar zich toe, al had Van der Velden zich zeker beter kunnen verweren. Toen hij dat naliet werd hij overspeeld. Strooper haalde dam en schoof de partij zonder moeite naar winst.
+
+Harry de Waard kwam met mooi spel uit de opening tegen H. van Lambalgen. Hij bouwde dat verder uit omdat hij overwicht verkreeg aan de rechtervleugel van Van Lambalgen. Toch kon hij niet doordrukken. Van Lambalgen slaagde er in De Waard terug te duwen. In die fase dreigde de Woudenbergspeler het initiatief over te nemen. Toch bleef alles binnen de remisegrenzen.
+
+Aan het eerste bord speelden de kanonnen Ben Provoost tegen de Woudenbergse crack Cor van Setten. Van Setten kwam de opening niet goed door. Dat leidde tot een overvolle linkervleugel voor hem en een tekort aan schijven aan zijn rechtervleugel. In de overgang naar het middenspel mocht Van Setten niet mopperen dat hij de zaak kon vereenvoudigen, maar Ben Provoost bleef duidelijk beter staan, met doorbraakkansen op de zwakke rechtervleugel van Van Setten. In de fase richting het eindspel moest Van Setten een schijf geven om in de partij te blijven en even later nog een schijf. Omdat Van Setten eerder op dam was was het voor Provoost niet gemakkelijk om een winnend plan te vinden. Bij analyse bleek dat dat op één moment wel het geval was, maar die werd in tijdnood gemist door Ben. Toen Provoost op één zet van de damlijn was gearriveerd leek de partij beslist. Maar door een even scherpe als alerte zet wist Van Setten zoveel complicaties te creëren dat hij toch de remisehaven kon bereiken.
+
+Zo werd het dus een 6 – 2 overwinning voor ADG.`
+ },
+ {
+ title: "ADG drinkt gifbeker helemaal leeg",
+ date: "01-03-2020",
+ author: "Wim Martin",
+ preview: "In de afsluitende ronde van de landelijke competitie in de Hoofdklasse A ontving het Amersfoorts Dam Genootschap het team van Dios uit Eibergen.",
+ full: `In de afsluitende ronde van de landelijke competitie in de Hoofdklasse A ontving het Amersfoorts Dam Genootschap het team van Dios uit Eibergen. ADG was al gedegradeerd en voor Dios stond er niets meer op het spel. Maar ook deze wedstrijd zouden de Amersfoorters met het kleinst mogelijke verschil verliezen. Dat gebeurde dit seizoen al drie keer eerder, terwijl twee maal met 10-10 gelijk gespeeld werd. Tot zover de wapenfeiten van ADG in de hoofdklasse, zoals al eerder gemeld volstrekt onvoldoende voor handhaving op dit niveau.
+
+Fotograaf: Bryan Brank
+
+Het was zaterdag j.l. een spannende maar slechte wedstrijd van beide kanten, hetgeen onder meer bleek uit het feit dat er maar 1 remise gescoord werd. De overige partijen eindigden allen in een beslissing. Toch was het ook een bijzondere dag. Er werd gedamd op zaterdag 29 februari en de eerstvolgende gelegenheid om op een zaterdag de 29e februari te dammen zal pas in 2048 zijn. Frits Stuger is dan 106 en je weet maar nooit...
+
+Frits is soms onnavolgbaar en wisselt ronduit slechte partijen af met opzienbarende resultaten. Maar menigeen kan een voorbeeld nemen aan zijn motivatie en strijdlust. Zaterdag speelde hij weliswaar tegen een invaller, maar die werd er dan ook vakkundig af gezet. In het klassiek nam Frits een klaverbladopsluiting tegen Allard van Tongeren. Na diens discutabele 26e zet miste Stuger een snel winnend plan. Bij het naderen van het eindspel ontglipten de Achterhoeker enkele onhandige en slordige zetten. Voor een doorbraak werden twee schijven geofferd. Het technisch gewonnen eindspel werd door Frits bekwaam naar winst gevoerd.
+
+Gerrit de Bruijn had toen al afgetekend gewonnen van Bert van Oosterom. De Bruijn is een speler die doorgaans goed weet waar het in een partij om gaat. Hij heeft alleen veel oefening, in de zin van veel partijen spelen, nodig om optimaal te renderen. En de tegenstander moet ervoor zorgen niet in een eindspel terecht te komen.... In deze partij zou het niet zo ver komen. Gerrit kreeg een aanknopingspunt in de aanval op de zwarte schijf 24 en zou daar technisch en tactisch goed gebruik van maken. Van Oosterom stond toen de aanval uitgewoed was zo beroerd dat hij -terecht- opgeven verkoos boven doormodderen.
+
+'Systeem-dammer' Cees Strooper werd met plus 2 topscorer van ADG. Hij hoort zonder meer wel in de Hoofdklasse thuis. Tekenend is wel dat geen enkele andere speler een plusscore wist te bewerkstelligen. Ook ditmaal trof Cees met Ab van Ingen een speler die een duidelijke remise-opdracht had. Dat is niet verboden, maar het gevolg was een taaie wedstrijd voor Strooper. In het late middenspel kon hij zijn tegenstander verrassen met een offer en achterloop. Van Ingen reageerde daar in de partij verkeerd op waarna de ADG-er snel won. Een met drank gelardeerde analyse, heel laat op de zaterdag in een établissement dat geheim moet blijven, door lieden die om privacy-redenen niet genoemd mogen worden, leverde als conclusie op dat een andere reactie tot remise zou hebben geleid.
+
+'Wil je nu dammen of ben je gekomen om te hakken'. Dat was de gedachte van Harry de Waard, nadat tegenstander Theo Stoverinck binnen 25 zetten de helft van het aantal schijven van het bord had geharkt. Maar nadat de stelling rustig naar klassiek liep wist de Harry grip op de stelling te krijgen. Een handige terugruil leverde de oud-directeur van de KNDB zoveel problemen op dat aan schijfverlies niet meer te ontkomen was. Toch wist Stoverinck het nog ver te schoppen in het eindspel maar hij kon niet voorkomen dat de overmacht van De Waard hem uiteindelijk fataal werd. Tot zover de Amersfoortse winstpartijen.
+
+Marcel Everloo wist nog een punt te pakken tegen de op papier sterkere Arnoud de Greef. De partij verliep spannend met dreigingen over en weer. Bij analyse blijkt De Greef op de 38e zet de winst verzuimd te hebben. Maar voor iedere dampartij geldt: je hebt bordkansen en analyse-kansen. Zoals het in de partij liep wikkelde Everloo netjes af naar een puntendeling.
+
+Wim Martin moest aantreden tegen Cor Westerveld en dat leek op voorhand wel kansjes te bieden. Wim had deze tegenstander immers al tweemaal eerder (2006 en 2010) aan de rand van de afgrond gebracht. Vanuit de opening werd er na een spannend ogende opbouw al vlot genivelleerd, met optisch voordeel voor de Amersfoortse speler. Dat voordeel gaf hij echter zelf weg door onnodig het centrum te ontruimen. Daarna leek het naar remise te kabbelen. Maar na zo'n drieëneenhalf uur spelen kreeg Martin last van een hem dit seizoen vaker voorkomend fenomeen: het licht ging uit. Daar liggen privé-besognes aan ten grondslag, maar of dat ooit nog goed komt is de vraag. In ieder geval ontglipte hem een 'grafzet' die natuurlijk afgestraft werd.
+
+Nico Kruijswijk zet zijn partijen doorgaans ambitieus op. Zo ook tegen de sterke Dimitri Druzinin. Het ging gelijk op, maar in het middenspel leek de ADG-er overlopen te worden. Dat viel in de praktijk nog wel mee. Maar onder lichte druk ging hij op de 38e zet in de fout. Zijn tegenstander aarzelde geen moment en combineerde naar dam. Tegen beter weten in speelde Nico door, maar hij wist het eigenlijk al. Capitulatie volgde op de 61e zet.
+
+Ton van der Ploeg viel op het laatste ogenblik in voor de grieperige Ton Bollebakker. Hij mocht gelijk aan de bak tegen GMI Alexander Presman, een wereldtopper. Ton deed zijn best, nam zowaar nog een voorpost, maar kwam toch beroerd te staan in het middenspel. Klein voordeel is dan voor een grootmeester voldoende voor de winst. Geen schande, goed geweerd.
+
+Bryan Brank is uit vorm. Geplaagd door fysiek ongemak is de concentratie na een paar uur spelen gewoon ver te zoeken. Toch wist hij nog ver te komen tegen Han Seinhorst. In een 5 om 5 leek remise haalbaar, maar beide spelers misten in deze fase onder tijdsdruk de meest kansrijke, maar ook bizarre, computer-kansen. Bryan zou het overmachtseindspel verliezen.
+
+De degradatie werd na afloop in een Italiaans restaurant gevierd. Op naar de eerste klasse.`
+ },
+ {
+ title: "Provoost bijna pootje gelicht",
+ date: "28-02-2020",
+ author: "Harry de Waard",
+ preview: "Na 4 ronden in het persoonlijk kampioenschap van de UPDB gaan Harry de Waard en Ben Provoost aan de leiding. Beiden kwamen in hun onderlinge duel remise overeen.",
+ full: `Na 4 ronden in het persoonlijk kampioenschap van de UPDB gaan Harry de Waard en Ben Provoost aan de leiding. Beiden kwamen in hun onderlinge duel remise overeen maar o o o wat was de Zeistenaar dicht bij een partijzege.
+
+Fotograaf: Bryan Brank
+
+De clash van de avond was dus het treffen tussen de 2 koplopers, Ben Provoost en Harry de Waard. “De Keller-opening spelen met wit, ik doe niets liever,” jullie kennen mij. Ook zijn tegenstander ging hier in mee en werd het met de zet spannender. Ben voelde zich op dat moment “kiplekker” (voelt niets voor Kelleren met wit!) staan en dus moest gaan nadenken over een volgend stapje naar voren. Toch leek de omsingeling van de Zeistenaar wel degelijk speelbaar te zijn en moest zwart oppassen niet tegen een stootblok op te lopen. Op zijn 31e schotelde ik plots een formidabele lokzet voor waar Ben met beide ogen intuinde! Een zwak ogende zet naar de rand bleek juist de giftangel die ik had ingebouwd. De dreun was met 32.36-31!! duidelijk voelbaar en werd Ben een volledige poets gebakken, gevolgd door eventueel een zeer verborgen combinatie! Ben berustte daarom in schijfverlies. Daarna – ondanks schijfwinst – liep het toch remise. Achteraf werd aangetoond dat ik duidelijk de winst had gemist. Geen excuus, maar moeheid en alles te hebben gegeven speelden mij op dat moment duidelijk parten. Uiteindelijk moest ik toch in remise berusten!
+
+Andrew Tjon A Ong klom op naar een derde plek door een partijzege op Evert van de Pol. De Maarssenaar probeerde met een agressieve opening een flankaanval op te zetten. Zijn tegenstander deed goed mee, maar toen Evert met een 2x2 ruiltje afhaakte, kreeg hij last van een slechte binding van een randschijf en een centrumschijf. In een gecompliceerde stelling zag hij een venijnige wending over het hoofd, dat hem op schijfverlies kwam te staan. Toen de ADG'er even later ook nog een tweede schijf zou moeten inleveren, staakte hij de ongelijke strijd.
+
+“Soms is het lastig te bedenken wat je tegenstander precies van plan is te gaan doen en daarop een plan in te zetten. Bij Ton v.d. Ploeg begon dit op de 36e zet. Zijn verdediging zag er zeer solide uit en kon hij de vleugel van Gerard Benning onder druk gaan zetten. De Linschoter dammer had in het middenspel kunnen vereenvoudigen maar liet dit achterwege. Ook een simpel damzetje werd over het hoofd gezien waardoor Ton de touwtjes daarna in handen nam en zijn tegenstander een tiental zetten later het nakijken gaf.
+
+Jan van de Veen had zich voorbereid op Bryan Brank. Tot ieders verbazing werd een simpele schijfwinst op de 14e zet voor de Nijkerker over het hoofd gezien. De klok had dus al veel eerder stilgezet kunnen worden. Daarna ging Jan tot de aanval over die niet goed werd tegengespeeld. Hij bleef de druk opvoeren, ook na een grote afruil waarbij hij de controle en veel tempi voor bleef. In een 10 om 10 plaatste Jan een offer die de ADG'er verkeerd beantwoordde. Uiteindelijk werd Bryan slachtoffer van een combinatie.
+
+Bij de eerste zettenreeks van zijn opponent (Lucien Farzan met zwart) moest Frits Stüger (onwillekeurig) denken aan een artikel van Wim van Santbrink “De dop en de fles”. Er zitten wat parallellen in wat er in dat artikel staat en het vertoonde damspel. Lucien maakte zich schuldig aan de “dop”; d.w.z. een typische Deslauriers opening. Enfin. De ADG'er produceerde in het klassiek goede opbouwzetten met hier en daar een speldenprikje (soms speldenprik). Maar de Maarssenaar had het allemaal op tijd gezien. Hij onderschatte echter de kracht van randspelblokken (rechtervleugel) met de een als opgeslotene (Lucien) en Frits in de rol van opsluiter met een voordelige E.V. (economisch vasthouden). De Amersfoorter manoeuvreerde hem in dit speltype (de beruchte pdf.-formatie) waarin hij zich alleen met medewerking van Frits straffeloos kon bevrijden. Lucien was gedwongen zetten op zijn rechtervleugel te produceren. Door zijn onhandige formaties en achtergebleven schijven zou hij op termijn kansloos vastlopen. Maar het was simpel raak met een babyzetje. Frits trots na afloop: “Het was de hoogste tijd om de magische (rating)duizend opnieuw op het scorebord te doen prijken.`
+ },
+ {
+ title: "Doek valt voor ADG",
+ date: "16-02-2020",
+ author: "Wim Martin",
+ preview: "Met nog een wedstrijd voor de boeg is het Amersfoorts Dam Genootschap al definitief gedegradeerd uit de Hoofdklasse van de landelijke competitie.",
+ full: `Met nog een wedstrijd voor de boeg is het Amersfoorts Dam Genootschap al definitief gedegradeerd uit de Hoofdklasse van de landelijke competitie. De conclusie moet hard en genadeloos zijn: de Amersfoorters hebben met dit team niets te zoeken in die klasse. Er werd veelvuldig geknoeid, opgelegde kansen gemist met een wanprestatie tot gevolg.
+
+Fotograaf: website Damvereniging Huizum
+
+Het valt weliswaar niet te verwachten dat supporters aan de poort van het clubgebouw hun ongenoegen zullen scanderen, maar bestuur en technische staf zullen een keuze moeten maken. Wil je op zaterdag in de eerste klasse gewoon leuk een potje dammen, dan behoort dat met dit team tot de mogelijkheden. Wil je als vereniging echter meer, zoals competitief in de hoogste klassen van de landelijke competitie meedraaien, dan zullen keuzes gemaakt moeten worden in de zin van verbreding, en vooral versterking van het huidige spelersmateriaal.
+
+Zaterdag j.l. was de wedstrijd in Leeuwarden tegen Huizum exemplarisch voor de wijze waarop ADG kansen om zeep helpt. Het bal werd geopend door Gerrit de Bruijn. Hij trof Anton Schotanus, een icoon van het dammen in Friesland. Ontelbare malen Fries kampioen en meervoudig NK-finalist. Schotanus is op leeftijd, maar nog steeds een geduchte opponent. De Bruijn wist hem met sterk spel volledig weg te spelen, maar met de winst voor het grijpen bezondigde hij zich aan een oude fout, concentratieverlies. Hij liep in het enige zetje dat de getructe oude vos nog in de stand had gevlochten en kon gelijk opgeven.
+
+Nico Kruijswijk speelde een zeer goede partij tegen Erwin Heslinga, die toch ruim 250 rating punten meer heeft. Op de 43e zet ging zijn tegenstander in een rampzalig ogende puinhoop in de fout. Nico zag deze partij veel, maar niet de opgelegde winstkans middels een offer met gewonnen afspel. Hij nam vervolgens wel een combinatie met schijfwinst, die niet meer te winnen was. Een verdiende keurige remise, maar wel een grote kans gemist.
+
+Eindelijk een ouderwets spannende partij van Ton Bollebakker met wisselende spelbeelden. Van flankspel naar omsingeling naar een aanval met grote druk. Een prachtig ogende positie voor Ton, maar het werd wel steeds dunner. Tegenstander Piet Bouma, bedenker en constructeur van toernooibase, kon het vege lijf redden in de 'anti-Scouppe' die hij echter niet geheel correct behandelde. Maar dan wel dankzij Bollebakker die op de 75e zet winst in 1 zet miste.
+
+Jan de Ruiter brak een ambitieus ogende opening al snel af en de partij ging in klassieke structuren verder. Tegenstander Tjalling van den Bosch, met nog steeds het wereldrecord auto's trekken (18) op zijn naam, kwam in het late middenspel gemakkelijker te staan. De Ruiter brak ten koste van veel materiaal nog door naar dam, maar de overmacht werd hem uiteindelijk teveel. Maar ook Jan miste in het eindspel op de 66e zet een opgelegde kans op remise in 1 zet.
+
+In de partij van Harry de Waard was sprake van een rustige positionele opbouw. Langzaam maar zeker ging de partij klassieke trekjes vertonen en alles leek in evenwicht te blijven. Maar nadat de partij switchte naar flankspel kwam de ADG-er in zijn element. Deze keer in de rol van omsingelaar. Tegenstander Kooistra kwam in tijdnood en zag De Waard langzaam maar zeker opstomen. Ondanks de 2 plusschijven voor Harry in het eindspel hield de Fries het hoofd koel en loodste zijn stelling de veilige remisehaven in. Maar ook deze partij werd ontsierd door een gemiste winstkans voor een Amersfoortse speler. Op de 52e zet is (19-24) eenvoudig 'plat'. Zo vermorste ADG dus maar liefst zes wedstrijdpunten. Geen enkele Amersfoortse dammer zou een partij winnen.
+
+Wim Martin was al in het derde speeluur klaar. De opponent zou iets voorbereid hebben in de Keller. Daar bleef behalve veel ruilen weinig van over en de vrede werd in een 6 om 6 getekend.
+
+Jan Adema zette Marcel Everloo onder druk door te dreigen met een hekstelling. Dit belemmerde de gewenste opbouw. Toch kreeg Adema het niet rond en Everloo kon enigszins hergroeperen, weliswaar met een zwaar blok op de lange vleugel. Marcel verzuimde daar combinatief gebruik van te maken, om meteen daarna een blunder te maken waardoor Adema naar een winnende stand kon combineren. Onder het motto 'opgeven kan altijd nog' speelde Everloo maar door. En met succes. De Fries liet zich alsnog verrassen door een combinatie met remise als resultaat.
+
+Bryan Brank werd geplaagd door fysiek ongemak. Dit weerhield hem er echter niet van een ambitieuze partij op te zetten. In het vroege middenspel leek hij onbetwist het beste van het spel te hebben toen hij verrast werd door een bekende, maar zeer fraaie combinatie. Geen schande om zo te verliezen, maar wel onnodig.
+
+Tegen de onbetwist sterkste Friese speler Rein van der Pal koos Cees Strooper voor het half open klassieke spelsysteem. Als zwart dit speelt zoals nu (maar Strooper speelt het net zo graag met wit!) is het de bedoeling om wit op te zadelen met een overvolle en onderontwikkelde linkervleugel. Zoals het ging kreeg Strooper dat wel voor elkaar. Het lukte echter niet om de verdere ontplooiing van die schijven tegen te gaan. Het gevolg was dat Van der Pal tot voordeel kwam in het middenspel. Strooper moest alle zeilen bijzetten om het gelijk te houden. In de partij slaagde hij daar in, met remise als resultaat. Bij analyse een dag later bleek dat Van der Pal wel degelijk een winnende actie had gemist.
+
+Klassiek spel in de partij van Frits Stuger tegen Jacob de Vries. Het ging lange tijd gelijk op en in een naar remise tenderende positie van elk 9 schijven ging Frits in de fout. Hij verwisselde twee zetten. Dat was fataal want zijn offer en achterloop kon gepareerd worden met een plakker naar dam. In het resterende overmachtseindspel was Stuger kansloos.
+
+Eindstand Huizum - ADG 14-6`
+ },
+ {
+ title: "De Waard en Provoost nog zonder puntverlies",
+ date: "14-02-2020",
+ author: "Harry de Waard",
+ preview: "Ook in de 3e ronde hebben de ADG'ers Harry de Waard en Ben Provoost goede zaken gedaan in het provinciaal damkampioenschap.",
+ full: `Ook in de 3e ronde hebben de ADG'ers Harry de Waard en Ben Provoost goede zaken gedaan. In de 3e ronde van het provinciaal damkampioenschap wonnen zij hun partij van resp. Bert Habets en Jelmer Martens. Beiden hebben tot nu toe alle duels nog gewonnen. Opvallend was de vele beslissingen die in deze ronde vielen. In de hoofdklasse slechts 2 remises en in de eerste/tweede klasse 4x. Van de in totaal 25 duels betekent dit een winstpercentage van 84%!
+
+Fotograaf: Bryan Brank
+
+Er ontstond een onregelmatige opening in het duel tussen Harry de Waard en Bert Habets. De IJsselsteiner had daarbij het initiatief. Maar nadat dit duel in klassieke vaarwateren belandde was alles weer in evenwicht en werd het met de zet spannender. In de 2e helft van de partij liet Bert een “3 om 5” open staan en was het direct einde verhaal!
+
+Fotograaf: Harry de Waard
+
+Ben Provoost en Jelmer Martens gingen vanaf de opening regelrecht naar flankspel. De Gooiland-dammer kwam in de omsingeling en dacht een afwikkeling in al zijn varianten te hebben berekend. Ben had een variantje extra gezien en forceerde schijfwinst, de inleiding voor de partijwinst. Overigens merkte Provoost nog op dat de Zeistenaar met zijn 5e zet een wat minder bekende en daarmee interessante vertakking van de 1.33-29 19-23 2.35-30 20-25 opening koos. Die keus zorgde ervoor dat beide spelers diep moesten gaan en dat al voor de twintigste zet de klok een aardig woordje ging meespreken.
+
+Fotograaf: Harry de Waard
+
+Evert van de Pol klom naar een 3e plek door een partijzege op Bryan Brank. Evert: “Na een gelijk opgaande opening, bleef ik op de linkervleugel van Bryan spelen. Pas in het late middenspel gaat hij op zijn rechtervleugel in de fout en wordt daar opgesloten.” De beslissing viel bij de overgang naar het eindspel. De Barnevelder plaatste een offer waarna zijn clubgenoot direct terug offerde. Dit betekende definitief zijn ondergang. Natuurlijk kon het anders gespeeld worden. “Maar ja dat is vaker zo na afloop,“ aldus een blije van de Pol. Bryan verklaarde later dat hij eerder de winst gemist had (op zijn 45e zet.)
+
+Fotograaf: B. Brank
+
+Frits Stüger kreeg zijn favoriete “klassiekje” op het bord tegen Ruud Klaarenbeek. Het begon kalm en er werd nauwelijks afgeruild waardoor er een interessant tempospel ontstond. Gaandeweg kwam Ruud beter te staan waardoor de ADG'er zijn heil zocht in combinaties dat hem veel bedenktijd kostte. Maar nadat Frits bewust een remisecombinatie achterwege liet en dus nog een punt had kunnen binnenhalen kreeg hij de deksel op zijn neus. In een “heksenketelstand” werd de Amersfoorter met de neus op de feiten gedrukt en er op gewezen dat zijn tijdverbruik “schoon op” was. Frits: “Nog nooit eerder gepresteerd. Dus (weer?) iets voor mijn palmares”.
+
+“Slechts” 2 partijen dus remise. Een leuke partij was te zien op het bord bij Ton v.d. Ploeg die van zijn kant in half open klassiek begon tegen Jan Ongolesono en halverwege overging naar 'aanvalsklassiek.' De Maarssenaar werd aardig in de verdediging gedrukt maar wist zich toch nog goed te handhaven. Ton miste echter in het middenspel tot keer toe een winnende voortzetting. Vervolgens kwam Jan weer sterk opzetten en moest de Baarnse dammer op de 44e zet wel een “bomzet” nemen die normaal naar remise zou leiden. Maar omdat Jan de verkeerde kant op sloeg kreeg Ton toch nog een kleine kans op winst. Hij speelde dit niet goed uit ook omdat de klok hem parten begon te spelen.
+
+In de 1e/2e klasse kon André Heiwegen het niet bolwerken tegen Mahesh Shankar. Hij kwam ver maar in het middenspel kreeg de ADG-er een aanval op zijn vleugel te verwerken die niet meer te pareren was.`
+ },
+ {
+ title: "ADG verzuimt laatste kans op behoud te benutten",
+ date: "02-02-2020",
+ author: "Wim Martin",
+ preview: "De Amersfoortse dammers moesten in de Hoofdklasse A in de negende ronde aantreden tegen de reserves van de landskampioen.",
+ full: `De Amersfoortse dammers moesten in de Hoofdklasse A in de negende ronde aantreden tegen de reserves van de landskampioen. Inzet van de wedstrijd was de laatste -reële- kans degradatie te ontlopen. ADG zou met het kleinst mogelijke verschil verliezen. Maar niet nadat de ploeg enkele opgelegde kansen om zeep geholpen had. Eens te meer werd duidelijk dat dit team het hoofdklasse-niveau ontbeert.
+
+Drie nederlagen moest ADG incasseren:
+
+Fotograaf: B. Brank
+
+Marcel Everloo speelt een uiterst matig seizoen. De opbouw van de partijen is doorgaans prima, maar in het vervolg raakt hij nogal eens het spoor bijster. Zo ook ditmaal. De openingsfase was amper voorbij toen hij een damzet overzag. Dat had nog niet eens fataal hoeven zijn als Everloo correct voortgezet had. Hij kon de dam voor gelijk materiaal eraf halen, maar verzuimde dit. De ervaren Jaap Knipper kreeg de gelegenheid de dam achter de linie op te bergen en toen was het snel gebeurd.
+
+Frits Stuger boekt de laatste tijd opzienbarend goede resultaten tegen (veel) sterker geachte tegenstanders in persoonlijke wedstrijden. In de hoofdklasse verzamelde hij voor ADG echter slechts 3 punten. Tegen Rik Smit kwam er gesloten klassiek op het bord. In het middenspel had Stuger een mooie en gezond ogende formatie op het bord gebracht. In zijn ijver om te winnen verwaarloosde hij zijn lange vleugel, waarna Smit het initiatief voor de aanval kon nemen. Met slim afruilen werd de verdediging eenvoudig gekraakt en een doorbraak was onafwendbaar. Tegenspel was nauwelijks de moeite waard en capitulatie onvermijdelijk.
+
+Fotograaf: B. Brank
+
+Jan de Ruiter tekende voor de derde nul. Opponent Rob Knevel haalde er vanaf het begin veel schijven af en leek, ook gelet op het verschil in rating, vooral geïnteresseerd in een puntendeling. Maar Jan is een vechter. Vooral gelet op het teambelang (ADG stond op dat moment met 7-9 achter) was remise eigenlijk geen optie. De Ruiter vroeg daarom eigenlijk teveel van zijn stand. Ook de klok sprak een woordje mee, op zeker moment restte de Amersfoorter nog twee seconden. En dan nog proberen winst eruit te persen. In een remisestand ontglipte hem op dat moment een afgrijselijke blunder waardoor de partij gelijk uit was.
+
+Tegenover al deze droevenis stelde ADG twee winstpartijen:
+
+Fotograaf: B. Brank
+
+Wim Martin kreeg de 'oude' Keller op het bord. Opvallend was dat de tegenstander relatief lang nadacht over vanzelfsprekende zetten. Nou kan dat tactiek zijn: doen alsof je niet precies weet waar het in die opening om gaat. Dat bleek echter al snel niet zo te zijn. Op de 14e zet liep de Drent in een venijnig, maar overbekend, zetje naar dam. Die werd voor een schijf verlies afgepakt, maar met veel compensatie in de stand. Dat die positie evenwel te statisch was voor kans op behoud werd door Martin aangetoond. Geduldig, doorgaans toch niet zijn sterkste kant, schoof hij de partij naar de winst.
+
+Bij Harry de Waard ontstond flankspel op het scherpst van de snede. De stelling ging gelijk op, maar nadat tegenstander Kor de Groot een voorpost innam ging zijn stelling wankelen. Harry bestookte een aantal keren deze schijf en dreigde met schijfwinst. De Drent moest alle zeilen bijzetten, maar kon niet voorkomen dat een sterk spelende De Waard steeds gemakkelijker kwam te staan. Door een foutje in de verdediging kwam de ADG-er een schijfje voor en won even later het overmachtseindspel.
+
+De overige vijf partijen zouden in remise eindigen, maar de kansen waren voor de Amersfoorters. Zo speelde Gerrit de Bruijn een uitstekende partij tegen de op papier sterkste Drent, Jan Ekke de Vries. In een acht om acht was er zelfs sprake van groot voordeel voor De Bruijn, die op de 50e zet echter niet op zijn scherpst voortzette. Daardoor kon zijn tegenstander middels een dubbeloffer nog juist het vege lijf redden.
+
+Tegen topscorer Bert Dollekamp zocht Rutger Koetsier (ADG had de sterkst mogelijke opstelling in de arena gegooid) zijn heil in een omsingeling. Die sluipmoordenaarsstrategie kan heel effectief zijn. Zo ook hier. Het zag er in het gecompliceerde middenspel allemaal heel gevaarlijk uit voor Dollekamp. Sterker nog, na afloop bleek dat Rutger in deze fase de winst in 1 zet gemist heeft. Zoals de partij liep wist de tegenstander het gevaar te neutraliseren en de partij liep remise.
+
+Cees Strooper vocht voor wat hij waard was. Maar Siep Buurke was eigenlijk alleen maar op een punt uit. En als een redelijk sterke speler daar van meet af aan genoegen mee wil nemen is winst nu eenmaal lastig te bewerkstelligen. Cees probeerde het vanuit klassieke structuren, maar kreeg er geen vat op.
+
+In een spannende klassieke partij werden bij Ton Bollebakker tegen Berend Plijter in de beslissende fase niet de beste zetten gespeeld. Beide spelers misten kansen. De remise was daarom terecht.
+
+Bryan Brank kwam in een verschrikkelijk slecht ogende positie terecht doordat hij voor een niet bestaande combinatie vreesde. Uiteindelijk wist hij zichzelf enkele zetten later combinatief te bevrijden met remise als resultaat.
+
+Eindstand ADG - Hijken DTC 2 9-11`
+ }
+ ];
+
+ const feedEl = document.getElementById("news-feed");
+ const archiveEl = document.getElementById("archive-feed");
+ const sidebarEl = document.getElementById("sidebar-news");
+
+ articles.forEach((a, i) => {
+ const year = parseInt(a.date.split("-")[2], 10);
+ const isCurrentYear = year === 2026;
+
+ const card = document.createElement("article");
+ card.className = "bg-white rounded-xl shadow-sm border border-stone-200 border-l-4 " + (isCurrentYear ? "border-l-adg-red" : "border-l-adg-olive") + " p-6 hover:shadow-md hover:border-l-adg-olive transition";
+ card.innerHTML = `
+ <p class="text-xs font-semibold uppercase tracking-wider text-adg-olive-dark mb-1">${a.date} | ${a.author}</p>
+ <h2 class="text-xl font-bold text-adg-ink mb-2">${a.title}</h2>
+ <p class="text-stone-600 text-sm leading-relaxed mb-4">${a.preview}</p>
+ <button onclick="openModal(${i})" class="inline-flex items-center gap-1 text-sm font-semibold text-adg-red hover:text-adg-red-dark hover:underline">Lees verder &rarr;</button>
+ `;
+
+ if (isCurrentYear) {
+ feedEl.appendChild(card);
+
+ const li = document.createElement("li");
+ li.className = "border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0";
+ li.innerHTML = `<button onclick="openModal(${i})" class="text-left text-stone-200 hover:text-adg-gold transition font-medium leading-snug flex items-start gap-2"><span class="text-adg-gold mt-0.5 shrink-0">&#9632;</span><span>${a.title}</span></button>`;
+ sidebarEl.appendChild(li);
+ } else {
+ archiveEl.appendChild(card);
+ }
+ });
+
+ function openModal(index) {
+ const a = articles[index];
+ document.getElementById("modal-meta").textContent = `${a.date} | ${a.author}`;
+ document.getElementById("modal-title").textContent = a.title;
+ document.getElementById("modal-body").textContent = a.full;
+ const modal = document.getElementById("article-modal");
+ modal.classList.remove("hidden");
+ modal.classList.add("flex");
+ }
+
+ function closeModal() {
+ const modal = document.getElementById("article-modal");
+ modal.classList.add("hidden");
+ modal.classList.remove("flex");
+ }
+
+ function showTab(tabId) {
+ document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+ document.getElementById("tab-" + tabId).classList.remove("hidden");
+ document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+ const activeBtn = Array.from(document.querySelectorAll(".nav-btn")).find(b => b.getAttribute("onclick")?.includes(tabId));
+ if (activeBtn) activeBtn.classList.add("active");
+ }
+
+ function toggleMobileMenu() {
+ document.getElementById("mobile-menu").classList.toggle("hidden");
+ }
+ </script>
 </body>
 </html>

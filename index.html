@@ -90,14 +90,7 @@
  <header class="checker-bg text-white shadow-lg border-b-4 border-adg-gold">
  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-5">
  <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
- <!-- Nieuw rood-wit ADG logo op een wit schild-kader -->
- <div class="bg-white rounded-xl p-2 shadow-md border-2 border-adg-gold shrink-0">
- <img
- src="Afbeeldingen & Logo's/logoADG.jpeg"
- alt="Logo Amersfoorts Dam Genootschap A.D.G."
- class="h-20 w-20 md:h-24 md:w-24 object-contain"
- />
- </div>
+ <img src="Afbeeldingen & Logo's/logoADG.jpeg" alt="ADG Logo" class="bg-white rounded-xl p-1 shadow-md border-2 border-adg-gold shrink-0 h-20 w-20 md:h-24 md:w-24 object-contain" />
  <div>
  <p class="text-adg-gold text-xs uppercase tracking-widest font-semibold">Amersfoorts Dam Genootschap</p>
  <h1 class="text-3xl md:text-4xl font-bold tracking-tight mt-0.5">Amersfoorts Dam Genootschap</h1>
@@ -231,7 +224,7 @@
  </div>
  </div>
 
- <!-- Handige Links Card -->
+ <!-- Handige Links Card (placeholders voor logo's) -->
  <div class="sidebar-dark-card text-white rounded-xl shadow-md border-t-4 border-t-adg-gold overflow-hidden">
  <div class="p-5">
  <h3 class="text-base font-bold text-adg-gold pb-2 mb-4 border-b border-white/15 flex items-center gap-2">
@@ -239,11 +232,13 @@
  Handige Links
  </h3>
  <div class="space-y-3">
- <a href="https://www.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-3 rounded-lg bg-white border-2 border-transparent hover:border-adg-gold shadow-sm transition">
- <img src="Afbeeldingen & Logo's/logoKNDB.gif" alt="KNDB - Koninklijke Nederlandse Dambond" class="h-10 object-contain" />
+ <a href="https://www.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 p-3 rounded-lg bg-white text-adg-ink font-bold text-sm border-2 border-transparent hover:border-adg-gold shadow-sm transition">
+ <img src="Afbeeldingen & Logo's/logoKNDB.gif" alt="KNDB" class="h-8 object-contain" />
+ <span>KNDB</span>
  </a>
- <a href="https://toernooibase.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-3 rounded-lg bg-white border-2 border-transparent hover:border-adg-gold shadow-sm transition">
- <img src="Afbeeldingen & Logo's/logoToernooibase.png" alt="Toernooibase KNDB" class="h-10 object-contain" />
+ <a href="https://toernooibase.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 p-3 rounded-lg bg-white text-adg-ink font-bold text-sm border-2 border-transparent hover:border-adg-gold shadow-sm transition">
+ <img src="Afbeeldingen & Logo's/logoToernooibase.png" alt="Toernooibase" class="h-8 object-contain" />
+ <span>Toernooibase</span>
  </a>
  </div>
  </div>
@@ -314,11 +309,11 @@
  <h2 class="text-2xl font-bold text-adg-ink section-heading">Damlinks</h2>
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
  <a href="https://www.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-5 rounded-xl border border-stone-200 bg-stone-50 hover:border-adg-red hover:bg-adg-red-light hover:shadow-md transition gap-3">
- <img src="Afbeeldingen & Logo's/logoKNDB.gif" alt="KNDB logo" class="h-12 object-contain" />
+ <img src="Afbeeldingen & Logo's/logoKNDB.gif" alt="KNDB" class="h-12 object-contain" />
  <span class="text-sm font-semibold text-adg-red">KNDB - Koninklijke Nederlandse Dambond</span>
  </a>
  <a href="https://toernooibase.kndb.nl/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-5 rounded-xl border border-stone-200 bg-stone-50 hover:border-adg-red hover:bg-adg-red-light hover:shadow-md transition gap-3">
- <img src="Afbeeldingen & Logo's/logoToernooibase.png" alt="Toernooibase logo" class="h-12 object-contain" />
+ <img src="Afbeeldingen & Logo's/logoToernooibase.png" alt="Toernooibase" class="h-12 object-contain" />
  <span class="text-sm font-semibold text-adg-red">Toernooibase KNDB</span>
  </a>
  </div>
@@ -340,9 +335,26 @@
  <div id="archive-feed" class="space-y-6"></div>
  </section>
 
- <section id="tab-techniek" class="tab-content hidden bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-gold p-6">
- <h2 class="text-2xl font-bold text-adg-ink mb-4 section-heading">Techniek</h2>
- <p class="text-stone-600 text-sm">Partijanalyses, combinaties en fragmenten uit ADG-partijen.</p>
+ <section id="tab-techniek" class="tab-content hidden space-y-6">
+ <div class="bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-gold p-6">
+ <h2 class="text-2xl font-bold text-adg-ink mb-2 section-heading">Techniek</h2>
+ <p class="text-stone-600 text-sm">Partijanalyses, combinaties en interactieve zetjes. Klik op een onderwerp om het dambord in een nieuw venster te openen.</p>
+ </div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+ <article class="bg-white rounded-xl shadow-sm border border-stone-200 border-l-4 border-l-adg-gold p-6 hover:shadow-md hover:border-l-adg-red transition flex flex-col justify-between gap-4">
+ <div>
+ <p class="text-xs font-semibold uppercase tracking-wider text-adg-olive-dark mb-1">Combinaties &middot; Turbo Dambase</p>
+ <h3 class="text-xl font-bold text-adg-ink mb-2">De Haarlemmer</h3>
+ <p class="text-stone-600 text-sm leading-relaxed">Interactieve reeks diagrammen (o.a. 1.1 en 1.2 Haarlemmer) waarin wit wint met een Haarlemmer-zetje. Direct na te spelen op het 10&times;10 dambord.</p>
+ </div>
+ <div>
+ <a href="Techniek/Haarlemmer.htm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-adg-red text-white text-sm font-semibold hover:bg-adg-red-dark transition">
+ Open in nieuw venster &rarr;
+ </a>
+ </div>
+ </article>
+ </div>
  </section>
 
  <section id="tab-open" class="tab-content hidden bg-white rounded-xl shadow-sm border border-stone-200 border-t-4 border-t-adg-red p-6 space-y-4">
@@ -698,7 +710,7 @@ Frits Stüger kreeg zijn favoriete “klassiekje” op het bord tegen Ruud Klaar
 
 “Slechts” 2 partijen dus remise. Een leuke partij was te zien op het bord bij Ton v.d. Ploeg die van zijn kant in half open klassiek begon tegen Jan Ongolesono en halverwege overging naar 'aanvalsklassiek.' De Maarssenaar werd aardig in de verdediging gedrukt maar wist zich toch nog goed te handhaven. Ton miste echter in het middenspel tot keer toe een winnende voortzetting. Vervolgens kwam Jan weer sterk opzetten en moest de Baarnse dammer op de 44e zet wel een “bomzet” nemen die normaal naar remise zou leiden. Maar omdat Jan de verkeerde kant op sloeg kreeg Ton toch nog een kleine kans op winst. Hij speelde dit niet goed uit ook omdat de klok hem parten begon te spelen.
 
-In de 1e/2e klasse kon André Heiwegen het niet bolwerken tegen Mahesh Shankar. Hij kwam ver maar in het middenspel kreeg de ADG-er een aanval op zijn vleugel te verwerken die niet meer te pareren was.`
+In de 1e/2e klasse kon André Heiwegen het niet bolwerken tegen Mahesh Shankar. Hij kwam ver maar in het middenspel kreeg de ADG'er een aanval op zijn vleugel te verwerken die niet meer te pareren was.`
  },
  {
  title: "ADG verzuimt laatste kans op behoud te benutten",
